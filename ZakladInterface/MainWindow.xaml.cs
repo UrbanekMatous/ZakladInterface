@@ -33,19 +33,8 @@ namespace ZakladInterface
         private void BtnZapnout_Click(
             object sender, RoutedEventArgs e)
         {
-            if (cmbZarizeni.SelectedIndex == 0)
-            {
-                lampa.Zapni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 1)
-            {
-                ventilator.Zapni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 2) { 
-                projektor.Zapni();
-            }
-            
-
+            int index = cmbZarizeni.SelectedIndex;
+            VybranyIndex(index,true);
             AktualizujStav();
         }
 
@@ -53,19 +42,8 @@ namespace ZakladInterface
         private void BtnVypnout_Click(
             object sender, RoutedEventArgs e)
         {
-            if (cmbZarizeni.SelectedIndex == 0)
-            {
-                lampa.Vypni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 1)
-            {
-                ventilator.Vypni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 2)
-            {
-                projektor.Vypni();
-            }
-
+            int index = cmbZarizeni.SelectedIndex;
+            VybranyIndex(index, false);
             AktualizujStav();
         }
 
@@ -78,6 +56,40 @@ namespace ZakladInterface
                 return;
 
             AktualizujStav();
+        }
+
+        private void VybranyIndex(int index,bool zapnuto)
+        {
+            if (zapnuto == true)
+            {
+                if (index == 0)
+                {
+                    lampa.Zapni();
+                }
+                else if (index == 1)
+                {
+                    ventilator.Zapni();
+                }
+                else if (index == 2)
+                {
+                    projektor.Zapni();
+                }
+            }
+            else if (zapnuto == false) {
+                if (index == 0)
+                {
+                    lampa.Vypni();
+                }
+                else if (index == 1)
+                {
+                    ventilator.Vypni();
+                }
+                else if (index == 2)
+                {
+                    projektor.Vypni();
+                }
+            }
+
         }
 
         // Zobrazení aktuálního stavu
